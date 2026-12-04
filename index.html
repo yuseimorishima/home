@@ -146,6 +146,8 @@ main{width:min(100%,960px);padding:max(14px,env(safe-area-inset-top)) clamp(14px
 #alarm-status,#tool-alert{margin:7px 0;font-size:14px}
 #tool-alert{color:#ffdec1;font-weight:650}
 #tool-sound{margin-top:6px}
+[data-theme="opal-clouds"]{--sky-top:#424c79;--sky-bottom:#212944;--glow:#a793c7;--horizon:#548899;--orb:#fbefd9;--orb-x:72%;--orb-y:13%;--stars:0}
+[data-theme="opal-clouds"] > .sky::after{opacity:.65;background:radial-gradient(ellipse at 17% 38%,#f0d8ed88,transparent 35%),radial-gradient(ellipse at 81% 56%,#b8e7dc88,transparent 42%)}
 </style>
 </head>
 <body data-theme="dawn">
@@ -281,11 +283,12 @@ const dayFormat = new Intl.DateTimeFormat('ja-JP',{timeZone:zone,year:'numeric',
 const storageKey = 'home-schedule';
 const skies = {
   dawn: ['dawn','gold-dawn',"lilac","apricot"],
-  day: ['day','sea-day',"mint","cobalt"],
+  day: ["day","sea-day","opal-clouds","mint","cobalt"],
   dusk: ['dusk','violet-dusk',"coral","amber"],
   night: ['night','indigo-night',"teal","plum"]
 };
 const skyNames = {
+  'opal-clouds':'オパールの雲',
   lilac:'藤色の朝',
   apricot:'杏色の朝',
   mint:'ミント色の空',
