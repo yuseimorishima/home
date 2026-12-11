@@ -148,6 +148,8 @@ main{width:min(100%,960px);padding:max(14px,env(safe-area-inset-top)) clamp(14px
 #tool-sound{margin-top:6px}
 [data-theme="opal-clouds"]{--sky-top:#424c79;--sky-bottom:#212944;--glow:#a793c7;--horizon:#548899;--orb:#fbefd9;--orb-x:72%;--orb-y:13%;--stars:0}
 [data-theme="opal-clouds"] > .sky::after{opacity:.65;background:radial-gradient(ellipse at 17% 38%,#f0d8ed88,transparent 35%),radial-gradient(ellipse at 81% 56%,#b8e7dc88,transparent 42%)}
+[data-theme="cinnabar-sunset"]{--sky-top:#253762;--sky-bottom:#161b35;--glow:#4e5d98;--horizon:#bd5148;--orb:#ff9b72;--orb-x:73%;--orb-y:43%;--stars:0}
+[data-theme="cinnabar-sunset"] > .sky::after{opacity:.65;background:radial-gradient(ellipse 58% 6% at 53% 55%,#f5997766,transparent 85%),radial-gradient(ellipse 52% 4% at 75% 64%,#e2675766,transparent 85%)}
 </style>
 </head>
 <body data-theme="dawn">
@@ -284,10 +286,11 @@ const storageKey = 'home-schedule';
 const skies = {
   dawn: ['dawn','gold-dawn',"lilac","apricot"],
   day: ["day","sea-day","opal-clouds","mint","cobalt"],
-  dusk: ['dusk','violet-dusk',"coral","amber"],
+  dusk: ["cinnabar-sunset","dusk","violet-dusk","coral","amber"],
   night: ['night','indigo-night',"teal","plum"]
 };
 const skyNames = {
+  'cinnabar-sunset':'朱と群青の夕凪',
   'opal-clouds':'オパールの雲',
   lilac:'藤色の朝',
   apricot:'杏色の朝',
