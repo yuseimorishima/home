@@ -156,6 +156,24 @@ main{width:min(100%,960px);padding:max(14px,env(safe-area-inset-top)) clamp(14px
   background:radial-gradient(ellipse 75% 32% at 83% 110%,#af865e 97%,transparent 100%),
     radial-gradient(ellipse 85% 41% at 15% 113%,#715b4b 97%,transparent 100%);
 }
+[data-theme="holly-starlight"]{
+  --sky-top:#163b32;
+  --sky-bottom:#151d24;
+  --glow:#476347;
+  --horizon:#79434b;
+  --orb:#ffdfa0;
+  --orb-x:77%;
+  --orb-y:17%;
+  --stars:.85;
+}
+[data-theme="holly-starlight"] > .sky::after{
+  background:
+    radial-gradient(circle at 14% 19%,#ffe3a5 0 1px,transparent 2.5px),
+    radial-gradient(circle at 28% 32%,#fff0c7 0 1px,transparent 2px),
+    radial-gradient(circle at 40% 11%,#f8cc7f 0 2px,transparent 4px),
+    radial-gradient(circle at 59% 26%,#ffe3a5 0 1px,transparent 2px),
+    radial-gradient(circle at 89% 31%,#fff0c7 0 2px,transparent 3px);
+}
 </style>
 </head>
 <body data-theme="dawn">
@@ -296,6 +314,7 @@ const skies = {
   night: ["night","indigo-night","teal","moonlit-sand","plum"]
 };
 const skyNames = {
+  'holly-starlight':'柊と金の星空',
   'moonlit-sand':'月明かりの砂丘',
   'cinnabar-sunset':'朱と群青の夕凪',
   'opal-clouds':'オパールの雲',
@@ -318,6 +337,7 @@ const skyNames = {
   rain:'雨の空', fog:'霧の空', snow:'雪の空', storm:'雷雲の空'
 };
 const rarity = {
+  'holly-starlight':'季節限定',
   rain:'レア', fog:'スーパーレア', snow:'スーパーレア', storm:'ウルトラレア',
   spring:'季節限定', summer:'季節限定', autumn:'季節限定', winter:'季節限定'
 };
@@ -427,6 +447,7 @@ function automaticSky(hour, timestamp, weather){
   if (special) return special;
   const band = timeBand(hour);
   const tokyoDate = new Date(timestamp + 32400000);
+  if (hour >= 19 && tokyoDate.getUTCMonth() === 11 && tokyoDate.getUTCDate() === 25) return 'holly-starlight';
   const [season, seasonBand] = seasons[tokyoDate.getUTCMonth()];
   if (band === seasonBand && [1,11,21].includes(tokyoDate.getUTCDate())) return season;
   const tokyoDay = Math.floor(tokyoDate.getTime() / 86400000);
